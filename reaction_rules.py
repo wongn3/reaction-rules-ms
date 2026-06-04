@@ -23,10 +23,8 @@ VALID_MATERIALS = {
 
     # secondary materials
     'wet_sand',
-    'ash',
+    'mud',
 }
-
-last_request = ''
 
 while True:
     # checks for events every .1 seconds to not kill CPU
@@ -39,9 +37,8 @@ while True:
             request = file.read().strip()
     except FileNotFoundError: continue
 
-    # reloops if its empty and avoids repeated checks
-    if request == '' or request == last_request: continue
-    last_request = request
+    # reloops if its empty
+    if request == '': continue
 
     data = {}
 
